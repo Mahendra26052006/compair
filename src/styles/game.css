@@ -407,3 +407,189 @@ body { margin:0; background:#020617; font-family:Arial,sans-serif; }
   margin-top: 4px;
   text-align: center;
 }
+
+/* ── IN-GAME NAV ROW ── */
+.ingame-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ── HISTORY BANNER ── */
+.history-banner {
+  text-align: center;
+  background: rgba(234,179,8,0.1);
+  border: 1px solid rgba(234,179,8,0.3);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+.history-live-btn {
+  background: none; border: 1px solid #ca8a04;
+  color: #fde68a; border-radius: 6px;
+  padding: 2px 10px; cursor: pointer; font-size: 11px;
+  letter-spacing: 1px;
+}
+.history-live-btn:hover { background: rgba(202,138,4,0.2); }
+
+/* ── AI POWER ANIMATION CELLS ── */
+.power-from {
+  opacity: 0.3 !important;
+  border: 3px dashed #a78bfa !important;
+  animation: power-fade-out 1.8s ease forwards;
+}
+@keyframes power-fade-out {
+  0%   { opacity: 0.9; box-shadow: 0 0 18px #a78bfa; }
+  100% { opacity: 0.15; }
+}
+.power-to {
+  border: 3px solid #a78bfa !important;
+  animation: power-fade-in 1.8s ease forwards;
+  box-shadow: 0 0 20px #a78bfa, 0 0 40px rgba(167,139,250,0.6) !important;
+}
+@keyframes power-fade-in {
+  0%   { opacity: 0.2; transform: scale(0.85); }
+  60%  { opacity: 1;   transform: scale(1.15); }
+  100% { opacity: 1;   transform: scale(1.05); }
+}
+
+/* ── NEW SCORING SYSTEM ── */
+.score-tally {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; margin-bottom: 20px;
+  background: #0a1628; border-radius: 10px; padding: 10px 16px;
+  border: 1px solid #1e3a5f;
+}
+.tally-label { font-size: 11px; letter-spacing: 2px; color: #475569; }
+.tally-icons { font-size: 22px; letter-spacing: 2px; }
+.tally-crown, .tally-star, .tally-half { font-size: 22px; }
+.tally-note  { font-size: 11px; color: #334155; letter-spacing: 1px; }
+
+.award-display { font-size: 28px; text-align: center; margin: 8px 0 4px; min-height: 36px; }
+.award-crown   { color: #facc15; font-size: 26px; }
+.award-star    { color: #fbbf24; font-size: 26px; }
+.award-half    { color: #a78bfa; font-size: 22px; }
+.award-none    { color: #475569; font-size: 16px; }
+.award-reason  { font-size: 11px; color: #475569; letter-spacing: 1px; text-align: center; margin-top: 6px; }
+
+.red-winner-col { border-color: #f87171 !important; box-shadow: 0 0 24px rgba(248,113,113,0.2) !important; }
+
+/* Mini tally in score panel */
+.tally-mini {
+  font-size: 16px; letter-spacing: 1px;
+  min-height: 20px; text-align: center;
+}
+
+/* ── CROWN ANIMATION OVERLAY ── */
+.crown-anim-overlay {
+  position: fixed; inset: 0;
+  background: rgba(2,6,23,0.85);
+  z-index: 999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  animation: crown-fade 2s ease forwards;
+  pointer-events: none;
+}
+@keyframes crown-fade {
+  0%   { opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.crown-anim-text {
+  font-size: 64px;
+  animation: crown-bounce 0.4s ease infinite alternate;
+}
+@keyframes crown-bounce {
+  from { transform: scale(1);    }
+  to   { transform: scale(1.15); }
+}
+.crown-anim-sub {
+  font-size: 18px; letter-spacing: 4px;
+  color: #facc15; margin-top: 12px;
+  text-shadow: 0 0 20px rgba(250,204,21,0.8);
+}
+
+/* ── POWER UNDER SCORE ── */
+.power-btn-under {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+}
+.power-used-label {
+  font-size: 10px; letter-spacing: 2px;
+  color: #a78bfa; background: rgba(124,58,237,0.15);
+  border: 1px solid rgba(124,58,237,0.35);
+  border-radius: 5px; padding: 2px 7px;
+}
+.power-status-right {
+  margin-top: 6px; text-align: right;
+}
+.red-used { color: #f87171 !important; background: rgba(239,68,68,0.12) !important; border-color: rgba(239,68,68,0.3) !important; }
+.power-avail-label {
+  font-size: 10px; letter-spacing: 1px; color: #475569;
+}
+.overshot-label { font-size: 11px; letter-spacing: 2px; margin-top: 2px; }
+
+/* Tally under player score */
+.left-tally  { margin-top: 6px; font-size: 18px; letter-spacing: 2px; }
+.tally-mini  { font-size: 18px; letter-spacing: 2px; }
+
+/* ── TUTORIAL ANIMATED BOARDS ── */
+.tut-board-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 14px;
+  animation: tut-fade-in 0.4s ease;
+}
+@keyframes tut-fade-in { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+
+.tut-board {
+  display: grid;
+  gap: 6px 0;
+  justify-content: center;
+  align-items: center;
+}
+.tut-cell-wrap {
+  display: flex; align-items: center; justify-content: center;
+  padding: 4px 3px;
+}
+.tut-trump-col { background: rgba(202,138,4,0.12); border-radius: 8px; }
+.tut-cell {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: bold; color: white;
+  transition: all 0.3s;
+}
+.tut-cell.blue  { background: #2563eb; }
+.tut-cell.red   { background: #ef4444; }
+.tut-cell.empty { background: #111827; opacity: 0.15; }
+
+/* Highlight types */
+.tut-cell.tut-glow-blue { box-shadow: 0 0 14px #60a5fa, 0 0 30px rgba(96,165,250,0.7); transform: scale(1.15); border-color: #60a5fa; animation: tut-pulse 1s ease-in-out infinite alternate; }
+.tut-cell.tut-glow-red  { box-shadow: 0 0 14px #f87171, 0 0 30px rgba(248,113,113,0.7); transform: scale(1.15); border-color: #f87171; animation: tut-pulse 1s ease-in-out infinite alternate; }
+.tut-cell.tut-power-from { border: 2px dashed #a78bfa; opacity: 0.5; animation: tut-fade-out 2s ease-in-out infinite; }
+.tut-cell.tut-power-to   { box-shadow: 0 0 18px #a78bfa; border-color: #a78bfa; animation: tut-pulse 1s ease-in-out infinite alternate; }
+@keyframes tut-pulse    { from{transform:scale(1.1)} to{transform:scale(1.2)} }
+@keyframes tut-fade-out { 0%,100%{opacity:0.5} 50%{opacity:0.9} }
+
+.tut-row-num { font-size: 13px; color: #475569; text-align: center; }
+.tut-col-lbl { font-size: 13px; color: #475569; text-align: center; padding-top: 4px; }
+
+/* Progress bar */
+.tut-progress-bar {
+  height: 4px; background: #1e293b; border-radius: 2px; margin-bottom: 4px; overflow: hidden;
+}
+.tut-progress-fill {
+  height: 100%; background: linear-gradient(90deg, #34d399, #3b82f6);
+  border-radius: 2px; transition: width 0.4s ease;
+}
+
+/* Quiz dim inactive */
+.quiz-dim { opacity: 0.4; pointer-events: none; }
